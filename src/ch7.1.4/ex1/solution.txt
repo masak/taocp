@@ -1,0 +1,71 @@
+0000 -- contradiction
+
+size=1
+
+0001 -- conjunction
+
+size=4
+
+0010 -- nonimplication
+
+size=4
+
+0011 -- left projection
+
+size=3
+
+0100 -- converse nonimplication
+
+size=4
+
+0101 -- right projection
+
+size=3
+
+0110 -- exclusive disjunction
+
+size=5
+
+0111 -- disjunction
+
+size=4
+
+1000 -- nondisjunction
+
+size=4
+
+1001 -- equivalence
+
+size=5
+
+1010 -- right complementation
+
+size=3
+
+1011 -- converse implication
+
+size=4
+
+1100 -- left complementation
+
+size=3
+
+1101 -- implication
+
+size=4
+
+1110 -- nonconjunction
+
+size=4
+
+1111 -- affirmation
+
+size=2
+
+In summary:
+
+* The size is 1 for 0000 contradition.
+* The size is 2 for 1111 affirmation.
+* The size is 3 for 0011 0101 1010 1100 the four functions that consider only one operand.
+* The size is 4 for 0001 0010 0100 0111 1000 1011 1101 1110 the eight functions related to conjunction or implication.
+* The size is 5 for 0110 1001 the two functions where the operands are either equal or distinct.
