@@ -1,64 +1,149 @@
 0000 -- contradiction
 
+    [F]
+
 size=1
 
 0001 -- conjunction
+
+    (1)
+      false: [F]
+      true: (2)
+        false: [F]
+        true: [T]
 
 size=4
 
 0010 -- nonimplication
 
+    (1)
+      false: [F]
+      true: (2)
+        false: [T]
+        true: [F]
+
 size=4
 
 0011 -- left projection
+
+    (1)
+      false: [F]
+      true: [T]
 
 size=3
 
 0100 -- converse nonimplication
 
+    (1)
+      false: (2)
+        false: [F]
+        true: [T]
+      true: [F]
+
 size=4
 
 0101 -- right projection
+
+    (2)
+      false: [F]
+      true: [T]
 
 size=3
 
 0110 -- exclusive disjunction
 
+    (1)
+      false: (2)
+        false: [F]
+        true: [T]
+      true: (2)
+        false: [T]
+        true: [F]
+
 size=5
 
 0111 -- disjunction
+
+    (1)
+      false: (2)
+        false: [F]
+        true: [T]
+      true: [T]
 
 size=4
 
 1000 -- nondisjunction
 
+    (1)
+      false: (2)
+        false: [T]
+        true: [F]
+      true: [F]
+
 size=4
 
 1001 -- equivalence
+
+    (1)
+      false: (2)
+        false: [T]
+        true: [F]
+      true: (2)
+        false: [F]
+        true: [T]
 
 size=5
 
 1010 -- right complementation
 
+    (2)
+      false: [T]
+      true: [F]
+
 size=3
 
 1011 -- converse implication
+
+    (1)
+      false: (2)
+        false: [F]
+        true: [T]
+      true: [F]
 
 size=4
 
 1100 -- left complementation
 
+    (1)
+      false: [T]
+      true: [F]
+
 size=3
 
 1101 -- implication
+
+    (1)
+      false: [T]
+      true: (2)
+        false: [F]
+        true: [T]
 
 size=4
 
 1110 -- nonconjunction
 
+    (1)
+      false: [T]
+      true: (2)
+        false: [T]
+        true: [F]
+
 size=4
 
 1111 -- affirmation
+
+    [T] <-- we pick this one immediately
+    [F]
 
 size=2
 
