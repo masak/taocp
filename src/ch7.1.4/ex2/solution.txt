@@ -1,0 +1,41 @@
+Put the [F] node in the west, the [T] node in the east,
+the (R) node in the north, and the (~R) node in the south.
+These form a diamond; the two latter point to the two former.
+
+                           (R)
+
+
+             [F]                        [T]
+
+
+                          (~R)
+
+The (∧) and (~⊂) nodes both point to the [F] and (R) nodes,
+so we place them near the northwest edge.
+
+The (~⊃) and (~∨) nodes both point to the [F] and (~R) nodes,
+so we place them near the southwest edge.
+
+The (∨) and (⊂) nodes both point to the (R) and [T] nodes,
+so we place them near the northeast edge.
+
+The (⊃) and (~∧) nodes both point to the (~R) and [T] nodes,
+so we place them near the southeast edge.
+
+The (⊕) and (≡) nodes both point to the (R) and (~R) nodes,
+so we place them in the middle.
+
+Finally, we place (L) above (R) and (~L) below (~R), where
+they can reach [F] and [T] outside the diamond.
+
+                           (L)
+                           
+                           (R)
+                       (∧)     (∨)
+                      (~⊂)     (⊂)
+             [F]         (⊕)(≡)         [T]
+                      (~⊃)     (~∧)
+                      (~∨)     (⊃)
+                          (~R)
+                          
+                          (~L)
