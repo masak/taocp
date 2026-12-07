@@ -1,0 +1,17 @@
+If n = 0, only two: constant true and constant false.
+
+For n > 0, there are 2 + 2n such functions:
+
+* Constant true and constant false (if we don't depend on any variable).
+
+* For each variable x_i, there is the x_i projection and the x_i negation
+  function:
+
+             (i)                   (i)
+            .   \                 /   .
+          [F]   [T]             [F]   [T]
+
+These are three nodes each.
+
+* Any other boolean function of n variables would require more than three
+  nodes.
