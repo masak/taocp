@@ -56,3 +56,26 @@ toggle_lo_hi:
         sete    al
         xor     rax, rcx
         ret
+
+Knuth's suggested version looks like this:
+
+u64 toggle_lo_hi_knuth(u64 x) {
+    u64 t = ~x & UINT64_C(0x00ffffffeffffffe);      // ANDN
+    t += UINT64_C(0x0000000020000002);              // ADD
+    t >>= 28;                                       // SHR
+    t &= UINT64_C(0x0000000010000001);              // AND
+    return x ^ t;                                   // XOR
+}
+
+And compiles to this under -O1 and -O2:
+
+toggle_lo_hi_knuth:
+        mov     rcx, rdi
+        not     rcx
+        movabs  rax, 72057593769492478
+        and     rax, rcx
+        add     rax, 536870914
+        shr     rax, 28
+        and     eax, 268435457
+        xor     rax, rdi
+        ret
