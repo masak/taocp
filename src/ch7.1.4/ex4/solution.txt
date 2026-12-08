@@ -1,0 +1,157 @@
+The following C11 file captures what we want to do in
+the most straightforward way possible:
+
+u64 toggle_lo_hi(u64 x) {
+    // V: bits 56 to 63
+    // LO: bits 28 to 55
+    // HI: bits 0 to 27
+
+    u64 lo_lsb = (x >> 28) & 0x01;
+    bool lo_is_zero_or_one = true;
+    for (i32 i = 29; i < 56; i++) {
+        u64 bit = (x >> i) & 0x01;
+        if (bit) {
+            lo_is_zero_or_one = false;
+            break;
+        }
+    }
+    if (lo_is_zero_or_one) {
+        x ^= 0x01 << 28;
+    }
+
+    u64 hi_lsb = x & 0x01;
+    bool hi_is_zero_or_one = true;
+    for (i32 i = 1; i < 28; i++) {
+        u64 bit = (x >> i) & 0x01;
+        if (bit) {
+            hi_is_zero_or_one = false;
+            break;
+        }
+    }
+    if (hi_is_zero_or_one) {
+        x ^= 0x01;
+    }
+
+    return x;
+}
+
+x86-64 clang 22.1.0 produces this code at -O0:
+
+toggle_lo_hi:
+        push    rbp
+        mov     rbp, rsp
+        mov     qword ptr [rbp - 8], rdi
+        mov     rax, qword ptr [rbp - 8]
+        shr     rax, 28
+        and     rax, 1
+        mov     qword ptr [rbp - 16], rax
+        mov     byte ptr [rbp - 17], 1
+        mov     dword ptr [rbp - 24], 29
+.LBB0_1:
+        cmp     dword ptr [rbp - 24], 56
+        jge     .LBB0_6
+        mov     rax, qword ptr [rbp - 8]
+        mov     ecx, dword ptr [rbp - 24]
+        shr     rax, cl
+        and     rax, 1
+        mov     qword ptr [rbp - 32], rax
+        cmp     qword ptr [rbp - 32], 0
+        je      .LBB0_4
+        mov     byte ptr [rbp - 17], 0
+        jmp     .LBB0_6
+.LBB0_4:
+        jmp     .LBB0_5
+.LBB0_5:
+        mov     eax, dword ptr [rbp - 24]
+        add     eax, 1
+        mov     dword ptr [rbp - 24], eax
+        jmp     .LBB0_1
+.LBB0_6:
+        test    byte ptr [rbp - 17], 1
+        je      .LBB0_8
+        mov     rax, qword ptr [rbp - 8]
+        xor     rax, 268435456
+        mov     qword ptr [rbp - 8], rax
+.LBB0_8:
+        mov     rax, qword ptr [rbp - 8]
+        and     rax, 1
+        mov     qword ptr [rbp - 40], rax
+        mov     byte ptr [rbp - 41], 1
+        mov     dword ptr [rbp - 48], 1
+.LBB0_9:
+        cmp     dword ptr [rbp - 48], 28
+        jge     .LBB0_14
+        mov     rax, qword ptr [rbp - 8]
+        mov     ecx, dword ptr [rbp - 48]
+        shr     rax, cl
+        and     rax, 1
+        mov     qword ptr [rbp - 56], rax
+        cmp     qword ptr [rbp - 56], 0
+        je      .LBB0_12
+        mov     byte ptr [rbp - 41], 0
+        jmp     .LBB0_14
+.LBB0_12:
+        jmp     .LBB0_13
+.LBB0_13:
+        mov     eax, dword ptr [rbp - 48]
+        add     eax, 1
+        mov     dword ptr [rbp - 48], eax
+        jmp     .LBB0_9
+.LBB0_14:
+        test    byte ptr [rbp - 41], 1
+        je      .LBB0_16
+        mov     rax, qword ptr [rbp - 8]
+        xor     rax, 1
+        mov     qword ptr [rbp - 8], rax
+.LBB0_16:
+        mov     rax, qword ptr [rbp - 8]
+        pop     rbp
+        ret
+
+And this code at -O1:
+
+toggle_lo_hi:
+        mov     al, 1
+        mov     edx, 29
+        xor     ecx, ecx
+.LBB0_1:
+        bt      rdi, rdx
+        movzx   eax, al
+        cmovb   eax, ecx
+        jb      .LBB0_3
+        cmp     rdx, 55
+        lea     rdx, [rdx + 1]
+        jne     .LBB0_1
+.LBB0_3:
+        movzx   eax, al
+        shl     rax, 28
+        xor     rax, rdi
+        mov     cl, 1
+        mov     esi, 1
+        xor     edx, edx
+.LBB0_4:
+        bt      rax, rsi
+        movzx   ecx, cl
+        cmovb   ecx, edx
+        jb      .LBB0_6
+        cmp     rsi, 27
+        lea     rsi, [rsi + 1]
+        jne     .LBB0_4
+.LBB0_6:
+        movzx   ecx, cl
+        xor     rax, rcx
+        ret
+
+And this code at -O2:
+
+toggle_lo_hi:
+        mov     rcx, rdi
+        xor     rcx, 268435456
+        movabs  rax, 72057593501057024
+        test    rdi, rax
+        cmovne  rcx, rdi
+        xor     eax, eax
+        test    ecx, 268435454
+        sete    al
+        xor     rax, rcx
+        ret
